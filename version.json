@@ -1,5 +1,7 @@
 {
-  "version": "11.3.5",
+  "version": "11.3.6",
   "file": "wariraos.html",
-  "notes": "v11.3.5: フィードバックがボタン1つで直接届くようになった（Cloudflare経由・GitHub画面なし）＋アプリ277本"
+  "notes": "v11.3.6: 分割方式に移行（アプリは開くときに読み込む方式）。中身とアプリ277本はv11.3.5と同じ",
+  "build": "split-encrypted",
+  "apps": 277
 }
