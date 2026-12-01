@@ -9,10 +9,10 @@
    - 旧バージョンのキャッシュ（単体時代の 'wariraos-pwa-v1' を含む）は activate で全削除し、
      skipWaiting + clients.claim で即時に引き継ぐ
    - シェルやモジュールの構成・版を変えたら CACHE の版数を上げること
-     （現在の値には OS バージョン 11.3.8 を含めている。版を上げたらここも合わせる）
+     （現在の値には OS バージョン 11.3.9 を含めている。版を上げたらここも合わせる）
    - https（または localhost）で開いたときだけ有効。file:// では登録できない
    ========================================================= */
-var CACHE = 'wariraos-11.3.8-split1';
+var CACHE = 'wariraos-11.3.9-split1';
 var CORE = ['./', 'wariraos.html', 'index.html', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'apps/notepad.js','apps/todo.js','apps/paint.js','apps/snake.js','apps/g2048.js','apps/memory.js','apps/mines.js','apps/tictac.js','apps/unit.js','apps/passgen.js','apps/timer.js','apps/habit.js','apps/flash.js','apps/quiz.js','apps/markdown.js','apps/bmi.js','apps/color.js','apps/music.js','apps/calendar.js','apps/composer.js','apps/posts.js'];
 
 self.addEventListener('install', function (e) {
