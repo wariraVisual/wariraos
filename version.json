@@ -1,7 +1,7 @@
 {
-  "version": "11.7.1",
+  "version": "11.8.2",
   "file": "wariraos.html",
-  "notes": "ストップ10秒とストップ3秒をPRO化、新規にフラッピータップとPKシュートを追加。検証1886チェック全PASS。",
+  "notes": "体温記録とお小遣い記録をPRO化、新規に時計の読み方クイズと耳年齢チェックを追加。検証3386チェック全PASS。",
   "build": "split-encrypted",
-  "apps": 329
+  "apps": 351
 }
