@@ -42,7 +42,16 @@
 <div id="screen"><div></div><canvas></canvas></div>
 <script src="https://cdn.jsdelivr.net/npm/v86@0.5.494/build/libv86.js"></script>
 <script>
-var STATE_VER = 3;
+var STATE_VER = 4;
+var LX_MEMS = [512, 1024, 2048, 4096];
+function lxMemFromQuery(search) {
+  var m = 1024;
+  try { var q = new URLSearchParams(search || ''); var v = parseInt(q.get('mem'), 10); if (LX_MEMS.indexOf(v) >= 0) m = v; } catch (e) {}
+  return m;
+}
+function lxFreshFromQuery(search) {
+  try { return new URLSearchParams(search || '').get('fresh') === '1'; } catch (e) { return false; }
+}
 var emu = null;
 var restored = false;
 function stSet(t) { document.getElementById('st').textContent = t; }
@@ -117,10 +126,13 @@ window.addEventListener('error', function (e) {
 window.addEventListener('load', function () {
   var Starter = window.V86 || window.V86Starter;
   if (!Starter) { stSet('v86の読み込みに失敗しました（ネット接続を確認してください）'); return; }
-  idbGet('boot').catch(function () { return null; }).then(function (rec) {
+  var lxMemMB = lxMemFromQuery(location.search);
+  var lxFresh = lxFreshFromQuery(location.search);
+  var bootP = lxFresh ? idbDel('boot').catch(function () {}).then(function () { return null; }) : idbGet('boot').catch(function () { return null; });
+  bootP.then(function (rec) {
     var cfg = {
       wasm_path: 'https://cdn.jsdelivr.net/npm/v86@0.5.494/build/v86.wasm',
-      memory_size: 128 * 1024 * 1024,
+      memory_size: lxMemMB * 1024 * 1024,
       vga_memory_size: 8 * 1024 * 1024,
       screen_container: document.getElementById('screen'),
       bios: { url: 'https://cdn.jsdelivr.net/gh/copy/v86@master/bios/seabios.bin' },
@@ -131,20 +143,20 @@ window.addEventListener('load', function () {
     if (rec && rec.ver === STATE_VER && rec.buf) {
       cfg.initial_state = { buffer: rec.buf };
       restored = true;
-      stSet('保存した状態から高速起動中…');
+      stSet('保存した状態から高速起動中…（メモリ' + lxMemMB + 'MB）');
     } else {
-      stSet('Linuxイメージを取得中…（約6.5MB）');
+      stSet('Linuxイメージを取得中…（約6.5MB・メモリ' + lxMemMB + 'MB）');
     }
     try {
       emu = new Starter(cfg);
       window._emu = emu;
       emu.add_listener('emulator-ready', function () {
         if (restored) {
-          stSet('Linux実行中（高速起動・画面をクリックすると入力できます）');
+          stSet('Linux実行中（高速起動・メモリ' + lxMemMB + 'MB・画面をクリックすると入力できます）');
         } else {
           stSet('起動中…');
           setTimeout(function () {
-            stSet('Linux実行中（画面をクリックすると入力できます）');
+            stSet('Linux実行中（メモリ' + lxMemMB + 'MB・画面をクリックすると入力できます）');
             lxSave(true);
           }, 40000);
           setInterval(function () { lxSave(true); }, 180000);
