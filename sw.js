@@ -12,7 +12,7 @@
      （現在の値には OS バージョン 11.6.6 を含めている。版を上げたらここも合わせる）
    - https（または localhost）で開いたときだけ有効。file:// では登録できない
    ========================================================= */
-var CACHE = 'wariraos-12.3.0-split1';
+var CACHE = 'wariraos-12.4.2-split1';
 var CORE = ['./', 'wariraos.html', 'index.html', 'icon-192.png', 'icon-512.png', 'manifest.webmanifest', 'apps/notepad.js','apps/todo.js','apps/paint.js','apps/snake.js','apps/g2048.js','apps/memory.js','apps/mines.js','apps/tictac.js','apps/unit.js','apps/passgen.js','apps/timer.js','apps/habit.js','apps/flash.js','apps/quiz.js','apps/markdown.js','apps/bmi.js','apps/color.js','apps/music.js','apps/calendar.js','apps/composer.js','apps/posts.js'];
 
 self.addEventListener('install', function (e) {
